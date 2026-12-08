@@ -1,0 +1,90 @@
+{
+  "name": "PlacementPilot — LinkedIn Job Match & Alert Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 12 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 12 Hours Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/curious_coder~linkedin-jobs-scraper/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"queries\": [\"AI ML Intern Pune\", \"Data Analyst Intern India\", \"GenAI Intern Remote\"], \"maxItems\": 25}"
+      },
+      "id": "apify-scrape",
+      "name": "Apify LinkedIn Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PLACEMENT_PILOT_API_URL}}/webhook/ingest-jobs",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"jobs\": $json, \"alert_threshold\": 70 } }}"
+      },
+      "id": "fastapi-score",
+      "name": "PlacementPilot FastAPI Score & Store",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.alerts_triggered}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "if-alerts",
+      "name": "Any High-Fit Leads?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [960, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "placementpilot@yourdomain.local",
+        "toEmail": "gunjan.dhakate9205@gmail.com",
+        "subject": "=[PlacementPilot] {{$json.alerts_triggered}} Strong-Fit Job Leads Found",
+        "text": "=High-fit job matches scored >= 70:\n{{$json.alerts}}"
+      },
+      "id": "send-alert-email",
+      "name": "Send Job Alert Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1220, 220]
+    }
+  ],
+  "connections": {
+    "Every 12 Hours Trigger": { "main": [[{ "node": "Apify LinkedIn Scraper", "type": "main", "index": 0 }]] },
+    "Apify LinkedIn Scraper": { "main": [[{ "node": "PlacementPilot FastAPI Score & Store", "type": "main", "index": 0 }]] },
+    "PlacementPilot FastAPI Score & Store": { "main": [[{ "node": "Any High-Fit Leads?", "type": "main", "index": 0 }]] },
+    "Any High-Fit Leads?": { "main": [[{ "node": "Send Job Alert Email", "type": "main", "index": 0 }], []] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

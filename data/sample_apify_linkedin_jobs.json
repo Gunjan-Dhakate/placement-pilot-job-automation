@@ -1,0 +1,62 @@
+[
+  {
+    "title": "AI / ML Intern",
+    "companyName": "FinSight Analytics",
+    "location": "Pune, Maharashtra, India",
+    "jobUrl": "https://www.linkedin.com/jobs/view/1001",
+    "postedTime": "2 hours ago",
+    "employmentType": "Internship",
+    "experienceLevel": "Internship",
+    "descriptionText": "Looking for an AI/ML Intern proficient in Python, Scikit-learn, Pandas, SQL, FastAPI, XGBoost, and model evaluation (ROC-AUC, F1). Experience building end-to-end ML APIs, PostgreSQL integration, or Docker is a strong plus."
+  },
+  {
+    "title": "GenAI & RAG Application Intern",
+    "companyName": "Kognos AI",
+    "location": "Bengaluru / Remote, India",
+    "jobUrl": "https://www.linkedin.com/jobs/view/1002",
+    "postedTime": "5 hours ago",
+    "employmentType": "Internship",
+    "experienceLevel": "Entry level",
+    "descriptionText": "Build RAG applications using Python, LangChain, LLMs (LLaMA 3.1 / Groq), vector databases (ChromaDB), chunking, embeddings, FastAPI, and REST APIs. Knowledge of prompt engineering and structured JSON outputs required."
+  },
+  {
+    "title": "Data Analyst Intern",
+    "companyName": "UrbanMetrics India",
+    "location": "Pune, Maharashtra, India",
+    "jobUrl": "https://www.linkedin.com/jobs/view/1003",
+    "postedTime": "1 day ago",
+    "employmentType": "Internship",
+    "experienceLevel": "Internship",
+    "descriptionText": "Analyze large civic and operational datasets using SQL (CTEs, window functions, joins), Python (Pandas), Power BI (DAX, star schema), Excel, and statistics (hypothesis testing, correlation). Strong data storytelling expected."
+  },
+  {
+    "title": "AI Automation Engineer Intern",
+    "companyName": "FlowStack Solutions",
+    "location": "Remote, India",
+    "jobUrl": "https://www.linkedin.com/jobs/view/1004",
+    "postedTime": "4 hours ago",
+    "employmentType": "Internship",
+    "experienceLevel": "Internship",
+    "descriptionText": "Design automated AI workflows using n8n, webhooks, FastAPI, REST APIs, Python, PostgreSQL, and LLM APIs. Experience with web scraping (Apify) and automated alerting pipelines preferred."
+  },
+  {
+    "title": "Junior Computer Vision Engineer",
+    "companyName": "AgriVision Tech",
+    "location": "Pune, Maharashtra, India",
+    "jobUrl": "https://www.linkedin.com/jobs/view/1005",
+    "postedTime": "1 day ago",
+    "employmentType": "Full-time",
+    "experienceLevel": "Entry level",
+    "descriptionText": "Develop and deploy image classification models using Python, TensorFlow, Keras, OpenCV, CNNs (DenseNet201, ResNet50), FastAPI, and Docker on AWS EC2/S3. 0-1 years experience."
+  },
+  {
+    "title": "Senior Staff Java Microservices Architect",
+    "companyName": "LegacyBank Corp",
+    "location": "Mumbai, India",
+    "jobUrl": "https://www.linkedin.com/jobs/view/1006",
+    "postedTime": "3 days ago",
+    "employmentType": "Full-time",
+    "experienceLevel": "Director / Senior (8+ years)",
+    "descriptionText": "Minimum 8+ years experience in Java Spring Boot, Kafka, Kubernetes, Oracle DB, Terraform, and enterprise microservices architecture."
+  }
+]
